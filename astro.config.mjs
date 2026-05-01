@@ -38,4 +38,10 @@ export default defineConfig({
       styles: ['normal'],
     },
   ],
+  vite: {
+    // resvg-js uses a native .node binary that Vite's dep optimizer can't bundle.
+    // Externalize so it loads via Node's require at runtime instead.
+    ssr: { external: ['@resvg/resvg-js'] },
+    optimizeDeps: { exclude: ['@resvg/resvg-js'] },
+  },
 });

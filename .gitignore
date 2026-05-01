@@ -25,3 +25,6 @@ pnpm-debug.log*
 
 # brainstorming companion artifacts
 .superpowers/
+
+# claude code local settings
+.claude/

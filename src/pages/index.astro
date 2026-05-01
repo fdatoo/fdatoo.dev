@@ -14,7 +14,7 @@ const posts = sortByDateDesc(publishedPosts(await getCollection('blog')));
 <BaseLayout title={SITE_TITLE} description={SITE_DESCRIPTION}>
   <section class="container container-prose">
     <header class="intro">
-      <Image src={profile} alt="Portrait of Fynn Datoo" width={64} height={64} class="avatar" />
+      <Image src={profile} alt="Portrait of Fynn Datoo" width={64} height={64} densities={[1, 2, 3]} class="avatar" />
       <div>
         <p class="name">{SITE_TITLE}</p>
         <p class="bio">{SITE_BIO}</p>
