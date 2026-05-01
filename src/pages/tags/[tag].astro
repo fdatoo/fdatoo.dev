@@ -1,0 +1,88 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FormattedDate from '../../components/FormattedDate.astro';
+import { collectTags, postsByTag } from '../../lib/posts';
+import { SITE_TITLE } from '../../consts';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  const tags = collectTags(posts);
+  return tags.map((t) => ({
+    params: { tag: t.name },
+    props: { tag: t.name, posts: postsByTag(posts, t.name) },
+  }));
+}
+
+const { tag, posts } = Astro.props;
+const title = `#${tag} · ${SITE_TITLE}`;
+const description = `Posts tagged ${tag}.`;
+---
+
+<BaseLayout title={title} description={description}>
+  <section class="container container-prose">
+    <p class="back"><a href="/tags">← All tags</a></p>
+    <h1>#{tag}</h1>
+    <ul class="post-list">
+      {
+        posts.map((post) => (
+          <li>
+            <a href={`/blog/${post.id}/`}>
+              <span class="title">{post.data.title}</span>
+              <span class="date">
+                <FormattedDate date={post.data.pubDate} />
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</BaseLayout>
+
+<style>
+  .back {
+    margin-bottom: var(--space-6);
+    font-size: 0.875rem;
+  }
+  .back a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .back a:hover {
+    color: var(--text);
+  }
+  h1 {
+    margin-bottom: var(--space-8);
+  }
+  .post-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .post-list li {
+    border-top: 1px solid var(--border);
+  }
+  .post-list li:last-child {
+    border-bottom: 1px solid var(--border);
+  }
+  .post-list a {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-4);
+    padding: var(--space-3) 0;
+    text-decoration: none;
+  }
+  .title {
+    color: var(--text);
+  }
+  .post-list a:hover .title {
+    color: var(--accent);
+  }
+  .date {
+    color: var(--muted);
+    font-size: 0.875rem;
+    flex-shrink: 0;
+  }
+</style>

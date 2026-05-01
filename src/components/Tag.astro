@@ -1,16 +1,37 @@
 ---
-interface Props { name: string }
-const { name } = Astro.props;
+interface Props {
+  name: string;
+  count?: number;
+}
+
+const { name, count } = Astro.props;
 ---
-<span class="tag">#{name}</span>
+
+<a class="tag" href={`/tags/${name}/`}>
+  <span>#{name}</span>
+  {count !== undefined && <span class="count">{count}</span>}
+</a>
+
 <style>
   .tag {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
     font-size: 0.8125rem;
     color: var(--muted);
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 999px;
-    padding: 1px 8px;
+    padding: 2px 10px;
+    text-decoration: none;
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+  .tag:hover {
+    color: var(--text);
+    border-color: var(--muted);
+  }
+  .count {
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
   }
 </style>

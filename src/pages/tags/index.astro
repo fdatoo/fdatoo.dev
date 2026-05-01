@@ -1,0 +1,44 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Tag from '../../components/Tag.astro';
+import { collectTags } from '../../lib/posts';
+import { SITE_TITLE } from '../../consts';
+
+const posts = await getCollection('blog');
+const tags = collectTags(posts);
+
+const title = `Tags · ${SITE_TITLE}`;
+const description = 'All topics on this blog.';
+---
+
+<BaseLayout title={title} description={description}>
+  <section class="container container-prose">
+    <h1>Tags</h1>
+    <p class="lede">Topics, sorted alphabetically.</p>
+    {
+      tags.length === 0 ? (
+        <p class="empty">No tags yet.</p>
+      ) : (
+        <div class="tag-list">
+          {tags.map((t) => <Tag name={t.name} count={t.count} />)}
+        </div>
+      )
+    }
+  </section>
+</BaseLayout>
+
+<style>
+  .lede {
+    color: var(--muted);
+    margin-bottom: var(--space-8);
+  }
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .empty {
+    color: var(--muted);
+  }
+</style>
