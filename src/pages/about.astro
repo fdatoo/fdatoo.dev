@@ -1,15 +1,51 @@
 ---
-import Layout from '../layouts/BlogPost.astro';
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Prose from '../components/Prose.astro';
+import SocialLinks from '../components/SocialLinks.astro';
+import profile from '../assets/profile.png';
+import { SITE_TITLE } from '../consts';
+
+const title = `About · ${SITE_TITLE}`;
+const description = `About ${SITE_TITLE}.`;
 ---
 
-<Layout
-	title="About"
-	description="About this site."
-	pubDate={new Date('2026-05-01')}
-	type="note"
-	tags={[]}
-	draft={false}
-	slug="about"
->
-	<p>About page — coming soon.</p>
-</Layout>
+<BaseLayout title={title} description={description}>
+  <section class="container container-prose">
+    <header class="intro">
+      <Image src={profile} alt="Portrait of Fynn Datoo" width={144} height={144} class="avatar" />
+      <h1>About</h1>
+      <SocialLinks />
+    </header>
+    <Prose>
+      <p>
+        I'm Fynn. This is a personal technical blog where I write about software,
+        systems, and what I'm working on or learning.
+      </p>
+      <p>
+        Posts come in two flavors: <strong>essays</strong> are longer pieces I've
+        spent real time on; <strong>notes</strong> are shorter — things worth
+        recording but not worth hammering into a finished essay.
+      </p>
+      <p>
+        You can subscribe via <a href="/rss.xml">RSS</a>.
+      </p>
+    </Prose>
+  </section>
+</BaseLayout>
+
+<style>
+  .intro {
+    text-align: center;
+    padding: var(--space-8) 0 var(--space-6);
+  }
+  .avatar {
+    width: 144px;
+    height: 144px;
+    border-radius: 50%;
+    margin-bottom: var(--space-4);
+  }
+  h1 {
+    margin: 0 0 var(--space-4);
+  }
+</style>
