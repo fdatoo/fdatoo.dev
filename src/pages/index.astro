@@ -3,8 +3,10 @@ import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostCard from '../components/PostCard.astro';
+import ProjectCard from '../components/ProjectCard.astro';
 import SocialLinks from '../components/SocialLinks.astro';
 import { publishedPosts, sortByDateDesc } from '../lib/posts';
+import { projects } from '../lib/projects';
 import { SITE_TITLE, SITE_DESCRIPTION, SITE_BIO } from '../consts';
 import profile from '../assets/profile.png';
 
@@ -21,6 +23,10 @@ const posts = sortByDateDesc(publishedPosts(await getCollection('blog')));
         <SocialLinks />
       </div>
     </header>
+    <section class="projects" aria-labelledby="projects-heading">
+      <h2 id="projects-heading" class="eyebrow">Projects</h2>
+      {projects.map((project) => <ProjectCard project={project} />)}
+    </section>
     <div class="feed">
       {
         posts.length === 0 ? (
@@ -64,5 +70,16 @@ const posts = sortByDateDesc(publishedPosts(await getCollection('blog')));
   .empty {
     color: var(--muted);
     padding: var(--space-8) 0;
+  }
+  .projects {
+    padding-bottom: var(--space-6);
+  }
+  .eyebrow {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 var(--space-2);
   }
 </style>
