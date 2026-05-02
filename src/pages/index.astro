@@ -24,18 +24,21 @@ const posts = sortByDateDesc(publishedPosts(await getCollection('blog')));
       </div>
     </header>
     <section class="projects" aria-labelledby="projects-heading">
-      <h2 id="projects-heading" class="eyebrow">Projects</h2>
+      <h2 id="projects-heading" class="section-heading">Projects</h2>
       {projects.map((project) => <ProjectCard project={project} />)}
     </section>
-    <div class="feed">
-      {
-        posts.length === 0 ? (
-          <p class="empty">No posts yet.</p>
-        ) : (
-          posts.map((post) => <PostCard post={post} />)
-        )
-      }
-    </div>
+    <section class="writing" aria-labelledby="writing-heading">
+      <h2 id="writing-heading" class="section-heading">Writing</h2>
+      <div class="feed">
+        {
+          posts.length === 0 ? (
+            <p class="empty">No posts yet.</p>
+          ) : (
+            posts.map((post) => <PostCard post={post} />)
+          )
+        }
+      </div>
+    </section>
   </section>
 </BaseLayout>
 
@@ -45,8 +48,6 @@ const posts = sortByDateDesc(publishedPosts(await getCollection('blog')));
     align-items: flex-start;
     gap: var(--space-4);
     padding-bottom: var(--space-8);
-    border-bottom: 1px solid var(--border);
-    margin-bottom: var(--space-2);
   }
   .avatar {
     width: 64px;
@@ -64,22 +65,25 @@ const posts = sortByDateDesc(publishedPosts(await getCollection('blog')));
     margin: 0 0 var(--space-3);
     font-size: 0.9375rem;
   }
-  .feed {
-    /* PostCard provides its own borders; this just lists them */
-  }
   .empty {
     color: var(--muted);
     padding: var(--space-8) 0;
   }
   .projects {
-    padding-bottom: var(--space-6);
+    padding-bottom: var(--space-8);
   }
-  .eyebrow {
-    font-size: 0.75rem;
+  .section-heading {
+    font-size: 1.125rem;
     font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--muted);
+    letter-spacing: -0.01em;
+    color: var(--text);
     margin: 0 0 var(--space-2);
+  }
+  /* Drop the top border on the first card in each section
+     so the heading sits cleanly above without a stacked line. */
+  .projects :global(.card):first-of-type,
+  .feed :global(.card):first-of-type {
+    border-top: 0;
+    padding-top: var(--space-2);
   }
 </style>
